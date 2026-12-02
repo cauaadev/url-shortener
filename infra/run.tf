@@ -76,6 +76,10 @@ resource "google_cloud_run_v2_service" "api" {
         name  = "GOOGLE_CLOUD_PROJECT"
         value = var.project_id
       }
+      env {
+        name  = "PUBLIC_URL"
+        value = "https://${var.hosting_site_id}.web.app"
+      }
     }
   }
 
