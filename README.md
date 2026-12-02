@@ -2,6 +2,8 @@
 
 Encurtador de links hospedado em ambiente de nuvem do Google. A aplicação roda no Cloud Run com dados no Firestore, a infraestrutura é provisionada com Terraform e o deploy é automatizado com GitHub Actions.
 
+API em produção em `https://url-shortener-caua.web.app`. Exemplo de link gerado: [url-shortener-caua.web.app/MPQ5grJ](https://url-shortener-caua.web.app/MPQ5grJ)
+
 ## Arquitetura
 
 <p align="center">
@@ -21,6 +23,34 @@ Encurtador de links hospedado em ambiente de nuvem do Google. A aplicação roda
 | Containers | Dockerfile multi-stage, imagem final só com JRE e usuário sem privilégio |
 | Observabilidade | Uptime check no `/actuator/health` e alerta por e-mail se a API cair |
 | Custo | Escala até zero, limpeza automática de imagens antigas e serviços dentro do nível gratuito |
+
+## Como usar
+
+Criar um link curto:
+
+```bash
+curl -X POST https://url-shortener-caua.web.app/api/links \
+  -H "Content-Type: application/json" \
+  -d '{"url": "https://github.com/cauaadev"}'
+```
+
+Resposta:
+
+```json
+{
+  "code": "MPQ5grJ",
+  "shortUrl": "https://url-shortener-caua.web.app/MPQ5grJ",
+  "url": "https://github.com/cauaadev",
+  "clicks": 0,
+  "createdAt": "2026-12-02T23:15:42.118Z"
+}
+```
+
+Abrir o `shortUrl` no navegador leva ao endereço original. Para consultar os cliques:
+
+```bash
+curl https://url-shortener-caua.web.app/api/links/MPQ5grJ
+```
 
 ## Endpoints
 
@@ -42,6 +72,7 @@ infra/                    Terraform
   run.tf                  Artifact Registry, Firestore, service account e Cloud Run
   cicd.tf                 service account de deploy e Workload Identity Federation
   monitoring.tf           uptime check e alerta por e-mail
+  hosting.tf              Firebase Hosting com o domínio público
 .github/workflows/        pipeline de CI/CD
 ```
 
