@@ -8,6 +8,9 @@ locals {
     "sts.googleapis.com",
     "monitoring.googleapis.com",
     "cloudresourcemanager.googleapis.com",
+    "serviceusage.googleapis.com",
+    "firebase.googleapis.com",
+    "firebasehosting.googleapis.com",
   ]
 }
 
