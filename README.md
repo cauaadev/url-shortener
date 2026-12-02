@@ -57,78 +57,9 @@ infra/                    Terraform
 .github/workflows/        pipeline de CI/CD
 ```
 
-## Como rodar localmente
+## Custo
 
-Não precisa de conta no Google Cloud. Os dados ficam em memória.
-
-```bash
-cd app
-mvn spring-boot:run
-
-curl -X POST localhost:8080/api/links \
-  -H 'Content-Type: application/json' \
-  -d '{"url":"https://cloud.google.com/run"}'
-```
-
-## Como subir no Google Cloud
-
-Pré-requisitos: uma conta no Google Cloud com faturamento ativo (o teste gratuito serve), o [gcloud CLI](https://cloud.google.com/sdk/docs/install) e o [Terraform](https://developer.hashicorp.com/terraform/install).
-
-**1. Crie o projeto e faça login**
-
-```bash
-gcloud auth login
-gcloud auth application-default login
-gcloud projects create SEU-PROJETO-ID
-gcloud billing projects link SEU-PROJETO-ID --billing-account=SUA-CONTA-DE-FATURAMENTO
-```
-
-**2. Crie a infraestrutura**
-
-```bash
-cd infra
-cp terraform.tfvars.example terraform.tfvars   # preencha com o seu projeto e repositório
-terraform init
-terraform plan
-terraform apply
-```
-
-No fim, o Terraform mostra `service_url`, `wif_provider` e `deployer_service_account`.
-
-**3. Configure o GitHub**
-
-Em *Settings → Secrets and variables → Actions → Variables*, crie:
-
-| Variável | Valor |
-|---|---|
-| `GCP_PROJECT_ID` | ID do projeto |
-| `GCP_REGION` | `us-central1` |
-| `WIF_PROVIDER` | saída `wif_provider` do Terraform |
-| `DEPLOYER_SA` | saída `deployer_service_account` do Terraform |
-
-Nenhum desses valores é secreto. A segurança vem da regra do Workload Identity Federation, que só aceita tokens deste repositório.
-
-**4. Faça o deploy**
-
-Qualquer push na `main` roda o pipeline. Para rodar na hora, use *Actions → CI/CD → Run workflow*. O último passo do pipeline cria um link na API publicada e confere o redirecionamento.
-
-**5. Teste**
-
-```bash
-URL=$(terraform -chdir=infra output -raw service_url)
-curl -X POST "$URL/api/links" -H 'Content-Type: application/json' -d '{"url":"https://github.com"}'
-```
-
-## Custos
-
-Com pouco tráfego, o laboratório fica dentro do nível gratuito do Google Cloud: o Cloud Run escala até zero, o Firestore tem cota diária gratuita e o Artifact Registry guarda só as imagens recentes. Mesmo assim, crie um **alerta de orçamento** em *Faturamento → Orçamentos e alertas* (por exemplo, R$ 10) antes de começar.
-
-## Como apagar tudo
-
-```bash
-cd infra
-terraform destroy
-```
+A arquitetura foi pensada para ficar no nível gratuito do Google Cloud com pouco tráfego: o Cloud Run escala até zero, o Firestore tem cota diária gratuita e o Artifact Registry apaga imagens antigas automaticamente.
 
 ## Decisões técnicas
 
