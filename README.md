@@ -57,17 +57,9 @@ infra/                    Terraform
 .github/workflows/        pipeline de CI/CD
 ```
 
-## Custo
-
-A arquitetura foi pensada para ficar no nível gratuito do Google Cloud com pouco tráfego: o Cloud Run escala até zero, o Firestore tem cota diária gratuita e o Artifact Registry apaga imagens antigas automaticamente.
-
 ## Decisões técnicas
 
-- **Cloud Run em vez de VM:** não tem servidor para manter, o HTTPS vem pronto e o custo fica perto de zero quando ninguém acessa.
-- **Firestore em vez de Cloud SQL:** o Cloud SQL cobra por hora mesmo parado. Para um encurtador, que só faz leitura e escrita por chave, um banco de documentos resolve melhor.
-- **Workload Identity Federation:** uma chave JSON no GitHub poderia vazar e dar acesso ao projeto. Com o OIDC, a credencial dura alguns minutos e só funciona para este repositório.
-- **Terraform ignora a imagem do Cloud Run:** a infraestrutura é do Terraform, mas a versão da aplicação é do pipeline. Assim os dois não brigam a cada deploy.
-
-## Autor
-
-Cauã Diniz · [LinkedIn](https://www.linkedin.com/in/cauadiniz/) · [GitHub](https://github.com/cauaadev)
+- **Cloud Run:** execução serverless com escala a zero e HTTPS gerenciado, sem servidores para administrar.
+- **Firestore:** acesso por chave com baixa latência e cobrança por operação, sem custo fixo de instância como no Cloud SQL.
+- **Workload Identity Federation:** o pipeline se autentica via OIDC com credenciais de curta duração, restritas a este repositório, sem chaves de service account.
+- **Infraestrutura separada da aplicação:** o Terraform gerencia os recursos e o pipeline gerencia as versões da imagem, evitando drift entre os dois.
