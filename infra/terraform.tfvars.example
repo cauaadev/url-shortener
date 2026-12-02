@@ -1,0 +1,4 @@
+project_id  = "seu-projeto-123456"
+region      = "us-central1"
+github_repo = "cauaadev/gcp-encurta"
+alert_email = "voce@exemplo.com"
