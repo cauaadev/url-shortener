@@ -56,10 +56,3 @@ infra/                    Terraform
   monitoring.tf           uptime check e alerta por e-mail
 .github/workflows/        pipeline de CI/CD
 ```
-
-## Decisões técnicas
-
-- **Cloud Run:** execução serverless com escala a zero e HTTPS gerenciado, sem servidores para administrar.
-- **Firestore:** acesso por chave com baixa latência e cobrança por operação, sem custo fixo de instância como no Cloud SQL.
-- **Workload Identity Federation:** o pipeline se autentica via OIDC com credenciais de curta duração, restritas a este repositório, sem chaves de service account.
-- **Infraestrutura separada da aplicação:** o Terraform gerencia os recursos e o pipeline gerencia as versões da imagem, evitando drift entre os dois.
