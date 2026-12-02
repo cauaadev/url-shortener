@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import org.springframework.web.util.UriComponentsBuilder;
 
 import java.net.URI;
 import java.time.Instant;
@@ -20,9 +22,11 @@ import java.time.Instant;
 public class LinkController {
 
     private final LinkService service;
+    private final String publicUrl;
 
-    public LinkController(LinkService service) {
+    public LinkController(LinkService service, @Value("${app.public-url:}") String publicUrl) {
         this.service = service;
+        this.publicUrl = publicUrl;
     }
 
     public record CreateLinkRequest(
@@ -38,8 +42,7 @@ public class LinkController {
     @PostMapping("/api/links")
     public ResponseEntity<LinkResponse> create(@Valid @RequestBody CreateLinkRequest request) {
         Link link = service.shorten(request.url());
-        URI shortUrl = ServletUriComponentsBuilder.fromCurrentContextPath()
-                .path("/{code}").buildAndExpand(link.code()).toUri();
+        URI shortUrl = shortUrlOf(link);
         return ResponseEntity.created(shortUrl).body(toResponse(link, shortUrl));
     }
 
@@ -59,8 +62,10 @@ public class LinkController {
     }
 
     private URI shortUrlOf(Link link) {
-        return ServletUriComponentsBuilder.fromCurrentContextPath()
-                .path("/{code}").buildAndExpand(link.code()).toUri();
+        UriComponentsBuilder base = publicUrl.isBlank()
+                ? ServletUriComponentsBuilder.fromCurrentContextPath()
+                : UriComponentsBuilder.fromUriString(publicUrl);
+        return base.path("/{code}").buildAndExpand(link.code()).toUri();
     }
 
     private static LinkResponse toResponse(Link link, URI shortUrl) {
