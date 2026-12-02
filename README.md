@@ -1,22 +1,12 @@
-# Encurta: API serverless no Google Cloud
+# URL Shortener
 
 Encurtador de links hospedado em ambiente de nuvem do Google. A aplicação roda no Cloud Run com dados no Firestore, a infraestrutura é provisionada com Terraform e o deploy é automatizado com GitHub Actions.
 
 ## Arquitetura
 
-```mermaid
-flowchart LR
-    U[Usuário] -->|HTTPS| CR[Cloud Run<br/>API Java]
-    CR -->|service account<br/>roles/datastore.user| FS[(Firestore)]
-    GH[GitHub Actions] -->|OIDC| WIF[Workload Identity<br/>Federation]
-    WIF -->|credencial temporária| GH
-    GH -->|docker push| AR[Artifact Registry]
-    GH -->|gcloud run deploy| CR
-    AR -.->|imagem| CR
-    MON[Cloud Monitoring<br/>uptime check] -->|a cada 5 min| CR
-    MON -.->|alerta| EM[E-mail]
-    TF[Terraform] -.->|cria tudo| GCP((Projeto GCP))
-```
+<p align="center">
+  <img src="docs/arquitetura.svg" alt="Arquitetura do URL Shortener" width="100%"/>
+</p>
 
 ## O que este laboratório demonstra
 
