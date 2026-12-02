@@ -17,3 +17,8 @@ output "deployer_service_account" {
   description = "Valor da variável DEPLOYER_SA no GitHub"
   value       = google_service_account.deployer.email
 }
+
+output "public_url" {
+  description = "URL pública da API pelo Firebase Hosting"
+  value       = "https://${google_firebase_hosting_site.default.site_id}.web.app"
+}
