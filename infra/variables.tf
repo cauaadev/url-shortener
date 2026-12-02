@@ -25,3 +25,9 @@ variable "alert_email" {
   type        = string
   default     = ""
 }
+
+variable "hosting_site_id" {
+  description = "Subdomínio no Firebase Hosting. A URL pública fica https://<hosting_site_id>.web.app"
+  type        = string
+  default     = "url-shortener-caua"
+}
