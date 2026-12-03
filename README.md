@@ -22,7 +22,6 @@ API em produção em `https://url-shortener-caua.web.app`. Exemplo de link gerad
 | CI/CD | Testes, validação do Terraform, build da imagem, deploy e teste de fumaça a cada push na `main` |
 | Containers | Dockerfile multi-stage, imagem final só com JRE e usuário sem privilégio |
 | Observabilidade | Uptime check no `/actuator/health` e alerta por e-mail se a API cair |
-| Custo | Escala até zero, limpeza automática de imagens antigas e serviços dentro do nível gratuito |
 
 ## Como usar
 
@@ -78,4 +77,4 @@ infra/                    Terraform
 
 ## Stack
 
-<img src="https://img.shields.io/badge/GOOGLE_CLOUD-161b22?style=for-the-badge&logo=googlecloud&logoColor=4285F4" alt="Google Cloud"/> <img src="https://img.shields.io/badge/CLOUD_RUN-161b22?style=for-the-badge&logo=googlecloud&logoColor=4285F4" alt="Cloud Run"/> <img src="https://img.shields.io/badge/FIRESTORE-161b22?style=for-the-badge&logo=firebase&logoColor=FFCA28" alt="Firestore"/> <img src="https://img.shields.io/badge/TERRAFORM-161b22?style=for-the-badge&logo=terraform&logoColor=844FBA" alt="Terraform"/> <img src="https://img.shields.io/badge/GITHUB_ACTIONS-161b22?style=for-the-badge&logo=githubactions&logoColor=2088FF" alt="GitHub Actions"/> <img src="https://img.shields.io/badge/DOCKER-161b22?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Docker"/> <img src="https://img.shields.io/badge/JAVA_21-161b22?style=for-the-badge&logo=openjdk&logoColor=f89820" alt="Java 21"/> <img src="https://img.shields.io/badge/SPRING_BOOT-161b22?style=for-the-badge&logo=springboot&logoColor=6DB33F" alt="Spring Boot"/>
+<img src="https://img.shields.io/badge/GOOGLE_CLOUD-161b22?style=for-the-badge&logo=googlecloud&logoColor=4285F4" alt="Google Cloud"/> <img src="https://img.shields.io/badge/CLOUD_RUN-161b22?style=for-the-badge&logo=googlecloud&logoColor=4285F4" alt="Cloud Run"/> <img src="https://img.shields.io/badge/FIRESTORE-161b22?style=for-the-badge&logo=firebase&logoColor=FFCA28" alt="Firestore"/> <img src="https://img.shields.io/badge/FIREBASE_HOSTING-161b22?style=for-the-badge&logo=firebase&logoColor=FFCA28" alt="Firebase Hosting"/> <img src="https://img.shields.io/badge/TERRAFORM-161b22?style=for-the-badge&logo=terraform&logoColor=844FBA" alt="Terraform"/> <img src="https://img.shields.io/badge/GITHUB_ACTIONS-161b22?style=for-the-badge&logo=githubactions&logoColor=2088FF" alt="GitHub Actions"/> <img src="https://img.shields.io/badge/DOCKER-161b22?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Docker"/> <img src="https://img.shields.io/badge/JAVA_21-161b22?style=for-the-badge&logo=openjdk&logoColor=f89820" alt="Java 21"/> <img src="https://img.shields.io/badge/SPRING_BOOT-161b22?style=for-the-badge&logo=springboot&logoColor=6DB33F" alt="Spring Boot"/>
